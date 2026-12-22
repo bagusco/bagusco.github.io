@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Web Apps — Bagusco</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f4f6f8; color: #1f2937; padding: 2.5rem 1rem; min-height: 100vh; display: flex; flex-direction: column; }
+    .container { max-width: 960px; width: 100%; margin: 0 auto; flex: 1; }
+    header { text-align: center; margin-bottom: 2rem; }
+    header h1 { font-size: 2rem; margin-bottom: 0.5rem; color: #111827; }
+    header p { color: #6b7280; font-size: 1rem; }
+    #search {
+      width: 100%; max-width: 420px; display: block; margin: 1.5rem auto 2rem;
+      padding: 0.75rem 1rem; border: 1px solid #d1d5db; border-radius: 10px;
+      font-size: 1rem; outline: none; background: #fff;
+    }
+    #search:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+    .grid {
+      display: grid; gap: 1.25rem;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+    .card {
+      background: #fff; border-radius: 12px; padding: 1.5rem;
+      border: 1px solid #e5e7eb; display: flex; flex-direction: column;
+      justify-content: space-between; transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.06); }
+    .tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 600;
+      background: #eff6ff; color: #1d4ed8; padding: 0.25rem 0.65rem;
+      border-radius: 999px; margin-bottom: 0.85rem;
+    }
+    .card h2 { font-size: 1.2rem; margin-bottom: 0.5rem; color: #111827; }
+    .card p { font-size: 0.92rem; color: #4b5563; line-height: 1.5; margin-bottom: 1.5rem; }
+    .btn {
+      display: inline-block; text-align: center; text-decoration: none;
+      background: #2563eb; color: #fff; padding: 0.65rem 1rem;
+      border-radius: 8px; font-size: 0.92rem; font-weight: 500;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .empty { text-align: center; color: #6b7280; grid-column: 1 / -1; padding: 2rem 0; }
+    footer { text-align: center; margin-top: 3rem; font-size: 0.85rem; color: #9ca3af; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Katalog Web Apps</h1>
+      <p>Kumpulan aplikasi web interaktif untuk belajar statistika dan machine learning</p>
+      <input type="text" id="search" placeholder="Cari aplikasi atau topik..." />
+    </header>
+
+    <main class="grid" id="app-list"></main>
+  </div>
+
+  <footer>&copy; 2026 Bagusco</footer>
+
+  <script>
+    const apps = [
+      {
+        title: "Algoritma K-Means",
+        category: "Machine Learning",
+        description: "Simulasi dan visualisasi interaktif cara kerja algoritma clustering K-Means.",
+        url: "https://bagusco.github.io/k-means/"
+      },
+      {
+        title: "Belajar Konsep Non Linearity",
+        category: "Statistika & ML",
+        description: "Eksplorasi interaktif pemodelan dan konsep hubungan non-linear pada data.",
+        url: "https://bagusco.github.io/moving-beyond-linearity/"
+      },
+      {
+        title: "Belajar Koefisien Korelasi",
+        category: "Statistika",
+        description: "Media belajar interaktif untuk memahami nilai dan pola koefisien korelasi.",
+        url: "https://bagusco.github.io/korelasi/"
+      }
+    ];
+
+    const listEl = document.getElementById("app-list");
+    const searchEl = document.getElementById("search");
+
+    function render(filter = "") {
+      const keyword = filter.toLowerCase();
+      const filtered = apps.filter(app =>
+        app.title.toLowerCase().includes(keyword) ||
+        app.category.toLowerCase().includes(keyword) ||
+        app.description.toLowerCase().
